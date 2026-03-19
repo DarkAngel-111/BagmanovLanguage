@@ -10,29 +10,42 @@
 
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <TextBlock Name="TBCount" FontSize="20" Height="20" ></TextBlock>
-            <TextBlock Name="TBALLRecords" FontSize="20" Height="20" ></TextBlock>
-            <Button Name="LeftDirButton" Content="&lt;" Width="30" Height="30"
-                    Click="LeftDirButton_Click"></Button>
+        <!-- Верхняя панель с поиском и фильтрами -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <TextBlock Text="Поиск: " HorizontalAlignment="Left" Width="55" FontSize="15"/>
+            <TextBox Name="TBoxSearch" TextChanged="TBoxSearch_TextChanged" HorizontalAlignment="Left"
+                     Width="250" FontSize="15"></TextBox>
 
-            <Button Name="RightDirButton" Content="&gt;" Width="30" Height="30"
-                    Click="RightDirButton_Click"></Button>
+            <ComboBox Name="ComboFil" SelectionChanged="ComboFil_SelectionChanged" 
+                      HorizontalAlignment="Center" Margin="10,0,0,0" FontSize="15" Width="100">
+                <ComboBoxItem Content="Все"/>
+                <ComboBoxItem Content="Мужской"/>
+                <ComboBoxItem Content="Женский"/>
+            </ComboBox>
 
+            <ComboBox Name="ComboSort" SelectionChanged="ComboSort_SelectionChanged" 
+                      Margin="10,0,0,0" FontSize="15" Width="265">
+                <ComboBoxItem Content="нет"/>
+                <ComboBoxItem Content="По фамилии от А до Я"/>
+                <ComboBoxItem Content="По дате последнего посещения"/>
+                <ComboBoxItem Content="По количеству посещений"/>
+            </ComboBox>
         </StackPanel>
 
-
-        <ListView Name="ClientListView" Grid.Row="0">
+        <!-- ListView с клиентами -->
+        <ListView Name="ClientListView" Grid.Row="1">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition></ColumnDefinition>
-                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="175"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="40"/>
@@ -41,46 +54,94 @@
                             <RowDefinition Height="40"/>
                             <RowDefinition Height="40"/>
                         </Grid.RowDefinitions>
-                        <Image Width="175" Grid.Column="0" Grid.RowSpan="5" Stretch="UniformToFill" HorizontalAlignment="Center" Source="{Binding PhotoPath}"/>
 
-                        <StackPanel Grid.Column="1" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Horizontal">
+                        <Image Width="175" Grid.Column="0" Grid.RowSpan="5" 
+                               Stretch="UniformToFill" HorizontalAlignment="Center" 
+                               Source="{Binding PhotoPath}"/>
+
+                        <StackPanel Grid.Column="1" Grid.Row="0" 
+                                   HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                   Orientation="Horizontal">
                             <TextBlock Text="ID: " FontSize="20"/>
                             <TextBlock Text="{Binding ID}" FontSize="20" Margin="0,0,5,0"/>
                             <TextBlock Text="{Binding FirstName}" FontSize="20" Margin="0,0,5,0"/>
                             <TextBlock Text="{Binding LastName}" FontSize="20" Margin="0,0,5,0"/>
                             <TextBlock Text="{Binding Patronymic}" FontSize="20" Margin="0,0,5,0"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Horizontal">
+
+                        <StackPanel Grid.Column="1" Grid.Row="1" 
+                                   HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                   Orientation="Horizontal">
                             <TextBlock Text="Пол: " FontSize="20"/>
                             <TextBlock Text="{Binding GenderCode}" FontSize="20"/>
                             <TextBlock Text="  "/>
                             <TextBlock Text="Дата рождения: " FontSize="20"/>
                             <TextBlock Text="{Binding BirthdaySTR}" FontSize="20"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Horizontal">
+
+                        <StackPanel Grid.Column="1" Grid.Row="2" 
+                                   HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                   Orientation="Horizontal">
                             <TextBlock Text="Телефон: " FontSize="20"/>
                             <TextBlock Text="{Binding Phone}" FontSize="20"/>
                             <TextBlock Text="  "/>
                             <TextBlock Text="email: " FontSize="20"/>
                             <TextBlock Text="{Binding Email}" FontSize="20"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Horizontal">
-                            <TextBlock Text="Дата регистации: " FontSize="20"/>
+
+                        <StackPanel Grid.Column="1" Grid.Row="3" 
+                                   HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                   Orientation="Horizontal">
+                            <TextBlock Text="Дата регистрации: " FontSize="20"/>
                             <TextBlock Text="{Binding RegistrationDateString}" FontSize="20"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Horizontal">
-                            <TextBlock Text="Дата последнего посещения: " FontSize="20"/>
-                            <TextBlock Text="{Binding GenderCode}" FontSize="20" Margin="0,0,5,0"/>
 
+                        <StackPanel Grid.Column="1" Grid.Row="4" 
+                                   HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                   Orientation="Horizontal">
+                            <TextBlock Text="Дата последнего посещения: " FontSize="20"/>
+                            <TextBlock Text="{Binding LastVizitDate}" FontSize="20" Margin="0,0,5,0"/>
                             <TextBlock Text="Количество посещений: " FontSize="20"/>
-                            <TextBlock Text="{Binding GenderCode}" FontSize="20"/>
+                            <TextBlock Text="{Binding VisitCount}" FontSize="20"/>
                         </StackPanel>
 
+                        <StackPanel Grid.Column="2" Grid.RowSpan="5" 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Button Content="Удалить" Name="BtnDelete" Click="BtnDelete_Click"/>
+                        </StackPanel>
                     </Grid>
-                    
-                </DataTemplate>                
+                </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
 
+        <!-- Нижняя панель с навигацией -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                   HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <!-- Счетчик записей -->
+            <TextBlock Name="TBCount" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0" />
+
+            <!-- Вывод по X записей -->
+            <TextBlock Text="Выводить по" FontSize="16" VerticalAlignment="Center" Margin="10,0,5,0" />
+            <ComboBox Name="CBPageSize" Width="60" Height="30" FontSize="16" 
+                     SelectedIndex="0" SelectionChanged="CBPageSize_SelectionChanged">
+                <ComboBoxItem Content="10" />
+                <ComboBoxItem Content="50" />
+                <ComboBoxItem Content="200" />
+                <ComboBoxItem Content="Все" />
+            </ComboBox>
+
+            <!-- Кнопки навигации и номера страниц -->
+            <Button Name="LeftDirButton" Content="&lt;" Width="30" Height="30" Margin="10,0,0,0"
+                    Click="LeftDirButton_Click" FontSize="16"/>
+
+            <!-- StackPanel для номеров страниц (вместо TBPageNumber) -->
+            <StackPanel Name="PageNumbersPanel" Orientation="Horizontal" Margin="5,0">
+                <!-- Здесь будут динамически создаваться кнопки с номерами страниц -->
+            </StackPanel>
+
+            <Button Name="RightDirButton" Content="&gt;" Width="30" Height="30" Margin="0,0,10,0"
+                    Click="RightDirButton_Click" FontSize="16"/>
+        </StackPanel>
     </Grid>
 </Page>
