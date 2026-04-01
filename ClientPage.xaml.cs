@@ -43,13 +43,14 @@ namespace BagmanovLanguage
         {
             if (Visibility == Visibility.Visible)
             {
-                // Загружаем всех клиентов один раз
-                allClients = BagmanovLSEntities.GetContext().Client.ToList();
+                // Загружаем всех клиентов с PhotoPath из БД
+                var context = BagmanovLSEntities.GetContext();
+                allClients = context.Client.ToList(); // PhotoPath должен быть в модели Client
 
-                // Обновляем список
                 UpdateClients();
             }
         }
+
 
         private string CleanPhoneNumber(string phone)
         {
@@ -419,6 +420,16 @@ namespace BagmanovLanguage
                 return "посещения";
             else
                 return "посещений";
+        }
+
+        private void AddClient_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new AddClient(null));
+        }
+
+        private void EditBtn_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new AddClient((sender as Button).DataContext as Client));
         }
     }
 }

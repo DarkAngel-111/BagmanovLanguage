@@ -6,7 +6,6 @@
     <Application.Resources>
         <Style TargetType="Button">
             <Setter Property="Height" Value="40"/>
-            <Setter Property="Margin" Value="5"/>
             <Setter Property="Width" Value="170"/>
             <Setter Property="Background" Value="#FF04A0FF"/>
             <Setter Property="FontSize" Value="20"/>
